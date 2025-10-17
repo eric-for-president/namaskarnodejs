@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Enhanced Form</title>
+    <style>
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(45deg, yellow, skyblue, lightgreen);
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 380px;
+            font-size: 18px;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            font-size: 18px;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            width: 100%;
+            border: 1px solid #ccc;
+        }
+
+        input:focus,
+        select:focus {
+            background-color: aquamarine;
+            outline: none;
+        }
+
+        .gender-group {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .gender-group label {
+            font-weight: normal;
+            margin: 0;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 48%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="reset"] {
+            background-color: #ff4c4c;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #cc0000;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+            color: blue;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Image Preview --- */
+        .preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .preview img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 10px;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            display: none;
+            /* hidden until image selected */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <form action="" enctype="multipart/form-data">
+            <label for="username">Username:</label>
+            <input type="text" placeholder="Enter your username" name="username" id="username">
+
+            <label for="pw">Password:</label>
+            <input type="password" placeholder="Enter your password" id="pw">
+
+            <label for="email">Email:</label>
+            <input type="email" placeholder="Enter your email" id="email">
+
+            <label for="birthday">Date of birth:</label>
+            <input type="date" id="birthday">
+
+            <label>Gender:</label>
+            <div class="gender-group">
+                <label><input type="radio" name="gender" value="male"> Male</label>
+                <label><input type="radio" name="gender" value="female"> Female</label>
+            </div>
+
+            <label for="country">Country:</label>
+            <select id="country" name="country">
+                <option value="">-- Select your country --</option>
+                <option value="nepal">Nepal</option>
+                <option value="india">India</option>
+                <option value="usa">USA</option>
+                <option value="uk">UK</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="imageUpload">Upload Profile Image:</label>
+            <input type="file" id="imageUpload" accept="image/*">
+
+            <div class="preview">
+                <img id="previewImage" src="#" alt="Image Preview">
+            </div>
+
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </form>
+    </div>
+
+    <a href="mailto:voidmaneric@gmail.com">Email here</a>
+
+    <script>
+        // Image preview logic
+        const imageUpload = document.getElementById('imageUpload');
+        const previewImage = document.getElementById('previewImage');
+
+        imageUpload.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function () {
+                    previewImage.setAttribute('src', this.result);
+                    previewImage.style.display = 'block';
+                });
+                reader.readAsDataURL(file);
+            } else {
+                previewImage.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
